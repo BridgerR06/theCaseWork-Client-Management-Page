@@ -5,14 +5,14 @@ import SortButtonPage from '../pageobjects/sortbutton.page.js'
 import SelectPage from '../pageobjects/select.page.js'
 
 describe('theCaseWork Client Management', () => {
-    it('Full Coverage of the Client Management Page', async () => {
+    it('theCaseWork Logging In, Selecting Client Page', async () => {
        await LoginPage.open()
        await LoginPage.login(process.env.TEST_USERNAME, process.env.TEST_PASSWORD)
-
-       await ClientWindowPage.btnSubmit.click()
-    
-    
-
+    await expect ($('[data-testid="menu-logout-button"]').waitForDisplayed({ timeout: 10000 }))
+    })
+    it('Client Creation Window Pop Up', async () => {
+        await ClientWindowPage.open()
+            await ClientWindowPage.clickButton1()
     })
 })
 
