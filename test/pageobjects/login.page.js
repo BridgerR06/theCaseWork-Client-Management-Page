@@ -22,6 +22,13 @@ class LoginPage extends Page {
        await this.inputUsername.setValue(username);
        await this.inputPassword.setValue(password);
        await this.btnSubmit.click();
+
+       try {
+    await $('[data-testid="menu-logout-button"]').waitForDisplayed({ timeout: 3000 })
+} catch (e) {
+    await browser.refresh()
+    await $('[data-testid="menu-logout-button"]').waitForDisplayed({ timeout: 5000 })
+}
    }
 
 
