@@ -16,7 +16,9 @@ class LoginPage extends Page {
    get btnSubmit () {
        return $('[data-testid="login-submit"]');
    }
-
+get btnLogout () {
+       return $('[data-testid="menu-logout-button"]');
+   }
 
     async login (username, password) {
        await this.inputUsername.setValue(username);
@@ -24,10 +26,10 @@ class LoginPage extends Page {
        await this.btnSubmit.click();
 
        try {
-    await $('[data-testid="menu-logout-button"]').waitForDisplayed({ timeout: 3000 })
+    await this.btnLogout.waitForDisplayed({ timeout: 3000 })
 } catch (e) {
     await browser.refresh()
-    await $('[data-testid="menu-logout-button"]').waitForDisplayed({ timeout: 5000 })
+    await this.btnLogout.waitForDisplayed({ timeout: 5000 })
 }
    }
 
