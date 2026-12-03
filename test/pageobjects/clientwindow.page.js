@@ -11,15 +11,32 @@ class ClientWindowPage extends Page {
     async clientCityNeg(city) { await VarPage.clientCityInput.setValue(city); }
     async clientStateNeg(state) { await VarPage.clientStateInput.setValue(state); }
     async clientZipNeg(zip) { await VarPage.clientZipInput.setValue(zip); }
-     async clientCityPos(city) { await VarPage.clientCityInput.setValue(city); }
+    async clientCityPos(city) { await VarPage.clientCityInput.setValue(city); }
     async clientStatePos(state) { await VarPage.clientStateInput.setValue(state); }
     async clientZipPos(zip) { await VarPage.clientZipInput.setValue(zip); }
     async clientAddress(address) { await VarPage.clientAddressInput.setValue(address); }
     async clientAddress2(address2) { await VarPage.clientAddress2Input.setValue(address2); }
     async clientURL(url) { await VarPage.clientURLInput.setValue(url); }
     async errorMessage() { try { await VarPage.error.isDisplayed(); return true; } catch { return false; } }
+    async PhoneNumInput1Pos(num) { await VarPage.clientPhoneNumInput1.setValue(num); }
+    async addPhone() { await VarPage.addPhoneBtn.click(); }
+    async removePhone1() { await VarPage.removePhoneBtn1.click(); }
+    async removePhone2() { await VarPage.removePhoneBtn2.click(); }
+    async PhoneNumInput2Pos(num) { await VarPage.ClientPhoneNumInput2.setValue(num); }
+    async PhoneNumInput3Pos(num) { await VarPage.clientPhoneNumInput3.setValue(num); }
+    async PhoneNumInput1Neg(num) { await VarPage.clientPhoneNumInput1.setValue(num); }
+    async PhoneNumInput2Neg(num) { await VarPage.ClientPhoneNumInput2.setValue(num); }
+    async PhoneNumInput3Neg(num) { await VarPage.clientPhoneNumInput3.setValue(num); }
+    async clientPhoneDropdownSelect1() { await VarPage.clientPhoneDropdown1.click(); await VarPage.clientPhoneDropdownOption1.click(); }
+    async clientPhoneDropdownSelect2() { await VarPage.clientPhoneDropdown2.click(); await VarPage.clientPhoneDropdownOption2.click(); }
+    async clientPhoneDropdownSelect3() { await VarPage.clientPhoneDropdown3.click(); await VarPage.clientPhoneDropdownOption3.click(); }
 
 
+
+    async createCLient() { await VarPage.bttnCreateClient.click(); await VarPage.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
+    open () {
+        return super.open('clients');
+    }
 
 
     

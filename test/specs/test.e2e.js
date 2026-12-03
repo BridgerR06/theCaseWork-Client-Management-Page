@@ -44,4 +44,33 @@ describe('theCaseWork Client Management', () => {
         await ClientWindowPage.clientURL('https://testclient.com')
         expect (await ClientWindowPage.errorMessage()).toHaveText('');
     })
-});
+    it('Client Creation Window Pop Up, Phone Number Input Fields', async () => {
+        for (let i = 0; i < 3; i++) {
+            await ClientWindowPage.PhoneNumInput1Neg('abc1234567890')
+            expect (await ClientWindowPage.errorMessage()).toBe(true);
+            await ClientWindowPage.PhoneNumInput1Pos('1234567890')
+            await ClientWindowPage.addPhone()
+            await ClientWindowPage.PhoneNumInput2Neg('abc1234567890')
+            expect (await ClientWindowPage.errorMessage()).toBe(true);
+            await ClientWindowPage.PhoneNumInput2Pos('1234567890')
+            await ClientWindowPage.addPhone()
+            await ClientWindowPage.PhoneNumInput3Neg('abc1234567890')
+            expect (await ClientWindowPage.errorMessage()).toBe(true);
+            await ClientWindowPage.PhoneNumInput3Pos('1234567890')
+            if (i == 0) {
+                await ClientWindowPage.removePhone2()
+                await ClientWindowPage.removePhone1()
+            }
+            if (1== 1) {
+               await ClientWindowPage.clientPhoneDropdownSelect1()
+               await ClientWindowPage.PhoneNumInput1Neg('abc1234567890')
+               await ClientWindowPage.clientPhoneDropdownSelect2()
+               await ClientWindowPage.clientPhoneDropdownSelect3()
+
+
+
+
+            }
+        }
+    })
+})
