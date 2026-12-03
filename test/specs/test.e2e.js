@@ -18,6 +18,9 @@ describe('theCaseWork Client Management', () => {
         await expect (ClientWindowPage.btnCreateClientForm.waitForDisplayed({ timeout: 5000 }))
         await expect (ClientWindowPage.clientCard.waitForDisplayed({ timeout: 5000 }))
         expect (await ClientWindowPage.isCreateClientEnabled()).toBe(false);
+        await ClientWindowPage.cancelClientCreation()
+        expect (await ClientWindowPage.clientWindow.isDisplayed()).toBe(false);
+   
         
     })
 })

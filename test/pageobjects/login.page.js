@@ -31,6 +31,8 @@ get btnLogout () {
     await browser.refresh()
     await this.btnLogout.waitForDisplayed({ timeout: 5000 })
 }
+
+
    }
 
 
