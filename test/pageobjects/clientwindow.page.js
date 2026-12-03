@@ -1,22 +1,23 @@
 import { $ } from '@wdio/globals'
 import Page from './page.js';
+import VarPage from './var.page.js';
 
 class ClientWindowPage extends Page {
-    get btnPageSelect () {return $('[data-testid="vert-nav-clients-parties"]'); }
-    get btnCreateClientForm() {return $('[data-testid="parties-create-button"]'); }
-    get clientCard () {return $('.___1p349v6'); }
-    get bttnCreateClient() {return $('[data-testid="party-dialog-create-button"]'); }
-    get cancelBtn () {return $('[data-testid="party-dialog-cancel-button"]'); }
-    get clientWindow () {return $('.fui-DialogContent'); }
-    get clientBackdrop () {return $('.fui-DialogSurface'); }
-
-
-
-    async clickButton1() { await this.btnPageSelect.click();await this.btnCreateClientForm.waitForDisplayed({ timeout: 5000 }) }
-    async clickButton2() { await this.btnCreateClientForm.click();await this.clientCard.waitForDisplayed({ timeout: 3000 }) }
-    async isCreateClientEnabled() {return await this.bttnCreateClient.isEnabled();}
-    async cancelClientCreation() { await this.cancelBtn.click(); await this.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
-
+    async clickButton1() { await VarPage.btnPageSelect.click();await VarPage.btnCreateClientForm.waitForDisplayed({ timeout: 5000 }) }
+    async clickButton2() { await VarPage.btnCreateClientForm.click();await VarPage.clientCard.waitForDisplayed({ timeout: 3000 }) }
+    async isCreateClientEnabled() {return await VarPage.bttnCreateClient.isEnabled();}
+    async cancelClientCreation() { await VarPage.cancelBtn.click(); await VarPage.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
+    async nameClient(name) { await VarPage.clientNameInput.setValue(name); }
+    async clientCityNeg(city) { await VarPage.clientCityInput.setValue(city); }
+    async clientStateNeg(state) { await VarPage.clientStateInput.setValue(state); }
+    async clientZipNeg(zip) { await VarPage.clientZipInput.setValue(zip); }
+     async clientCityPos(city) { await VarPage.clientCityInput.setValue(city); }
+    async clientStatePos(state) { await VarPage.clientStateInput.setValue(state); }
+    async clientZipPos(zip) { await VarPage.clientZipInput.setValue(zip); }
+    async clientAddress(address) { await VarPage.clientAddressInput.setValue(address); }
+    async clientAddress2(address2) { await VarPage.clientAddress2Input.setValue(address2); }
+    async clientURL(url) { await VarPage.clientURLInput.setValue(url); }
+    async errorMessage() { try { await VarPage.error.isDisplayed(); return true; } catch { return false; } }
 
 
 
