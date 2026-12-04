@@ -22,9 +22,10 @@ get clientURLInput () {return $('[data-testid="party-dialog-url-input"]'); }
 get clientPhoneNumInput1 () {return $('[data-testid="phone-panel-number-input-0"]'); }
 get ClientPhoneNumInput2 () {return $('[data-testid="phone-panel-number-input-1"]'); }
 get clientPhoneNumInput3 () {return $('[data-testid="phone-panel-number-input-2"]'); }
-get clientPhoneDropdown1 () {return $('[data-testid="phone-panel-type-select-0"]'); }
-get clientPhoneDropdown2 () {return $('[data-testid="phone-panel-type-select-1"]'); }
-get clientPhoneDropdown3 () {return $('[data-testid="phone-panel-type-select-2"]'); }
+get clientPhoneDropdown1 () {return $('[data-testid="phone-panel-type-combobox-0"]'); }
+get clientPhoneDropdown2 () {return $('[data-testid="phone-panel-type-combobox-1"]'); }
+get clientPhoneDropdown3 () {return $('[data-testid="phone-panel-type-combobox-2"]'); }
+get clientPhoneDropdownBlank () {return $('=Select Type'); }
 get clientPhoneDropdownOption1 () {return $('=Cell'); }
 get clientPhoneDropdownOption2 () {return $('=Office'); }
 get clientPhoneDropdownOption3 () {return $('=Other'); }
@@ -39,6 +40,7 @@ get btnLogout () {return $('[data-testid="menu-logout-button"]');}
 //Select Page Objects
 
 //Sort Button Page Objects
+get clientConfirmation () {return $('.fui-ToastBody');}
 
 
 

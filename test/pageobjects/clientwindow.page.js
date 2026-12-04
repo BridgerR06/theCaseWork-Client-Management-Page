@@ -5,6 +5,7 @@ import VarPage from './var.page.js';
 class ClientWindowPage extends Page {
     async clickButton1() { await VarPage.btnPageSelect.click();await VarPage.btnCreateClientForm.waitForDisplayed({ timeout: 5000 }) }
     async clickButton2() { await VarPage.btnCreateClientForm.click();await VarPage.clientCard.waitForDisplayed({ timeout: 3000 }) }
+    async clickButton3() {await VarPage.clientAddressInput.click();}
     async isCreateClientEnabled() {return await VarPage.bttnCreateClient.isEnabled();}
     async cancelClientCreation() { await VarPage.cancelBtn.click(); await VarPage.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
     async nameClient(name) { await VarPage.clientNameInput.setValue(name); }
@@ -30,10 +31,10 @@ class ClientWindowPage extends Page {
     async clientPhoneDropdownSelect1() { await VarPage.clientPhoneDropdown1.click(); await VarPage.clientPhoneDropdownOption1.click(); }
     async clientPhoneDropdownSelect2() { await VarPage.clientPhoneDropdown2.click(); await VarPage.clientPhoneDropdownOption2.click(); }
     async clientPhoneDropdownSelect3() { await VarPage.clientPhoneDropdown3.click(); await VarPage.clientPhoneDropdownOption3.click(); }
+    async confirmClientMessage() { await  (VarPage.clientConfirmation.waitForDisplayed({ timeout: 5000 })) }
 
 
-
-    async createCLient() { await VarPage.bttnCreateClient.click(); await VarPage.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
+    async createClient() { await VarPage.bttnCreateClient.click(); await VarPage.clientBackdrop.waitForDisplayed({ reverse: true, timeout: 5000 }); }
     open () {
         return super.open('clients');
     }
