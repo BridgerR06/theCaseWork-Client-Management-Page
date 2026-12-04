@@ -81,7 +81,7 @@ describe('theCaseWork Client Management', () => {
                 break;}}
         await ClientWindowPage.createClient()
         await ClientWindowPage.confirmClientMessage();})
-        it('Client Creation Window Pop Up, Sorting Client List', async () => {
+        it('Client Management Page, Sorting Client List', async () => {
         });
     
 })
