@@ -1,4 +1,4 @@
-import { expect } from '@wdio/globals'
+import { browser, expect } from '@wdio/globals'
 import LoginPage from '../pageobjects/login.page.js'
 import ClientWindowPage from '../pageobjects/clientwindow.page.js'
 import SortButtonPage from '../pageobjects/sortbutton.page.js'
@@ -26,7 +26,7 @@ describe('theCaseWork Client Management', () => {
     it('Client Creation Window Pop Up, Required Input Fields', async () => {
         await ClientWindowPage.nameClient('')
          expect (await ClientWindowPage.isCreateClientEnabled()).toBe(false);
-         await ClientWindowPage.nameClient('Test Client 6')
+         await ClientWindowPage.nameClient('E-Test Client 6')
        expect (await ClientWindowPage.isCreateClientEnabled()).toBe(true);
     })
     it('Client Creation Window Pop Up, Remaining Input Fields', async () => {
@@ -81,7 +81,34 @@ describe('theCaseWork Client Management', () => {
                 break;}}
         await ClientWindowPage.createClient()
         await ClientWindowPage.confirmClientMessage();})
-        it('Client Management Page, Sorting Client List', async () => {
-        });
+
+
+        it('Client Management, Sorting Client List, and Searching', async () => {
+    await SortButtonPage.sortByNameAsc()
+    const namesAsc = await SortButtonPage.getChosenNames(VarPage.nameAsc)
+    expect(namesAsc).toHaveLength(VarPage.nameAsc.length)
+    expect(namesAsc).toEqual(VarPage.nameAsc)
+
+    await SortButtonPage.sortByNameDesc()
+    const namesDesc = await SortButtonPage.getChosenNames(VarPage.nameDsc)
+    expect(namesDesc).toHaveLength(VarPage.nameDsc.length)
+    expect(namesDesc).toEqual(VarPage.nameDsc)
+
+    await SortButtonPage.sortByCaseCountAsc()
+    const countsAsc = await SortButtonPage.getCaseCounts()
+    expect(countsAsc.length).toBeGreaterThan(0)
+    expect(countsAsc).toEqual([...countsAsc].sort((a, b) => a - b))
+
+    await SortButtonPage.sortByCaseCountDesc()
+    const countsDesc = await SortButtonPage.getCaseCounts()
+    expect(countsDesc).toEqual([...countsDesc].sort((a, b) => b - a))
+
+    await SortButtonPage.searchClient('BR')
+    const searchResults = await SortButtonPage.getNames()
+    expect(searchResults.length).toBeGreaterThan(0)
+    expect(searchResults.every(name => name.includes('BR'))).toBe(true)
+    
+    
+})
     
 })

@@ -41,8 +41,17 @@ get btnLogout () {return $('[data-testid="menu-logout-button"]');}
 
 //Sort Button Page Objects
 get clientConfirmation () {return $('.fui-ToastBody');}
-
-
+get sortByName () {return $('div[role="button"]*=Name');}
+get sortByAddress () {return $('div[role="button"]*=Address');}
+get sortByCaseCount () {return $('div[role="button"]*=Case Count');}
+get header () {return $('.fui-TableHeaderRow');}
+get upArrow () {return $('path[d*="M3.13"]');}
+get downArrow () {return $('path[d*="M16.87"]');}
+get searchBar () {return $('[data-testid="search-input"]');}
+nameAsc = ['123','ale','asdf','bob','BR Project Testing','BR Test 2', 'BR Test 3', 'BR Test 4','Case']
+nameDsc = ['wwee','Wright LLP','TEST - Placeholder Client','Rodney','Oops All Berries Captain Crunch','Nickelback','My neighbor Paul who I hate','MTEC 26 Fall Class']
+casesAsc =['Fancy Pancy Co','Grand Ole Ops','ale','123','wwee','Rodney','Event Client','bob']
+casesDsc =['MTEC 26 Fall Class','TEST - Placeholder Client','BR Project Testing','Nickelback','BR Test 2', 'Oops All Berries Captain Crunch','My neighbor Paul who I hate','Frodo Baggins','Wright LLP']
 
 
 
