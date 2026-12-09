@@ -18,9 +18,9 @@ async getClients() {const rows = await this.getRows();return rows.map(r => ({nam
 async getNames() {return (await this.getClients()).map(c => c.name);}
 async getCaseCounts() {return (await this.getClients()).map(c => c.cases);}
 async getChosenNames(expected) {const names = await this.getNames();return names.filter(n => expected.includes(n));}
-async searchClient (client){(await Var.searchBar).setValue(client); await browser.waitUntil(async () =>
-    (await this.getRows()).every(r => r.join(' ').toLowerCase().includes(client.toLowerCase()))
-  , { timeoutMsg: 'list never filtered' });
-}};
+async clearSearch (){(await Var.clearSearchBar).click();await expect(Var.searchBar).toHaveValue('');}
+async searchClient (client) {await Var.searchBar.setValue(client);await browser.waitUntil(async () =>(await this.getRows()).every(r => r.join(' ').toLowerCase().includes(client.toLowerCase())));}
+
+};
 
 export default new SortButton();

@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $, $$ } from '@wdio/globals'
 import Basic from './Basic.js';
 
 
@@ -47,20 +47,20 @@ get header () {return $('.fui-TableHeaderRow');}
 get upArrow () {return $('path[d*="M3.13"]');}
 get downArrow () {return $('path[d*="M16.87"]');}
 get searchBar () {return $('[data-testid="search-input"]');}
-nameAsc = ['123','ale','asdf','bob','BR Project Testing','BR Test 2', 'BR Test 3', 'BR Test 4','Case']
+get clearSearchBar () {return $('button:has(path[d^="m2.59 2.72"])')}
+nameAsc = ['123','ale','bob','BR Project Testing','BR Test 2', 'BR Test 3', 'BR Test 4','Case']
 nameDsc = ['wwee','Wright LLP','TEST - Placeholder Client','Rodney','Oops All Berries Captain Crunch','Nickelback','My neighbor Paul who I hate','MTEC 26 Fall Class']
 casesAsc =['Fancy Pancy Co','Grand Ole Ops','ale','123','wwee','Rodney','Event Client','bob']
 casesDsc =['MTEC 26 Fall Class','TEST - Placeholder Client','BR Project Testing','Nickelback','BR Test 2', 'Oops All Berries Captain Crunch','My neighbor Paul who I hate','Frodo Baggins','Wright LLP']
 // Selecting Objetcs
-get selectClient1 () {$('//div[@aria-selected="true"][@role="gridcell"]/following-sibling::div//span[@title="ale"]')}
-get selectClient2 () {$('//div[@aria-selected="true"][@role="gridcell"]/following-sibling::div//span[@title="123"]')}
-get selectClient3 () {$('//div[@aria-selected="true"][@role="gridcell"]/following-sibling::div//span[@title="Nickelback"]')}
-get selectClient4 () {$('//div[@aria-selected="true"][@role="gridcell"]/following-sibling::div//span[@title="wwee"]')}
-get selectAll () {return $('input[aria-label="Select all rows"]')}
-get showCheck() {
-    return $('[id*="checkbox"][aria-selected="true"]');
-}
-get allSelected () {return $('#checkbox-rd5[aria-hidden="false"]');}
+get client1 () {return $('//span[@title="ale"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
+get client2 () {return $('//span[@title="123"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
+get client3 () {return $('//span[@title="Nickelback"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
+get client4 () {return $('//span[@title="wwee"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
+get selectAll () {return $('//input[@aria-label="Select all rows"]/ancestor::div[@role="gridcell"]')}
+get showCheck() {return $('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
+get showChecks() {return $$('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
+get allSelected () {return $('div[role="gridcell"][aria-selected = "true"] input[aria-label="Select all rows"]');}
 
 
 

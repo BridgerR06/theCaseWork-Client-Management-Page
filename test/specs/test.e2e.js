@@ -107,7 +107,7 @@ describe('theCaseWork Client Management', () => {
     const searchResults = await SortButton.getNames()
     expect(searchResults.length).toBeGreaterThan(0)
     expect(searchResults.every(name => name.includes('BR'))).toBe(true)
-     await SortButton.searchClient('')
+    await SortButton.clearSearch()
     
     
 })
@@ -116,7 +116,14 @@ it('Cliene Management, Selecting Clients', async () => {
 
 
     await SelectButton.selectClient1()
-    expect (await SelectButton.checkmarkShows()).toBe(true);
+    await SelectButton.oneCheckmarkShows()
+    await SelectButton.selectClient2()
+    await SelectButton.selectClient3()
+    await SelectButton.selectClient4()
+    expect(await SelectButton.multipleCheckmarksShow()).toBe(4);
+    await SelectButton.selectAllClients()
+    expect (await SelectButton.allClientsSelected()).toBe(true);
+   
 
 
 
