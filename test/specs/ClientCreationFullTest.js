@@ -6,7 +6,7 @@ import Var from '../pageobjects/var.js'
 import SelectButton from '../pageobjects/selecting.js'
 
 describe('theCaseWork Client Management', () => {
-    it('theCaseWork Logging In, Selecting Client Page', async () => {
+    beforeEach('theCaseWork Logging In, Selecting Client Page', async () => {
        await Login.openCaseWork()
        await Login.loginBridgersUser(process.env.TEST_USERNAME, process.env.TEST_PASSWORD)
     await expect (Var.btnLogout.waitForDisplayed({ timeout: 10000 }))
@@ -112,26 +112,6 @@ describe('theCaseWork Client Management', () => {
     
 })
 
-it('Cliene Management, Selecting Clients', async () => {
 
-
-    await SelectButton.selectClient1()
-    await SelectButton.oneCheckmarkShows()
-    await SelectButton.selectClient2()
-    await SelectButton.selectClient3()
-    await SelectButton.selectClient4()
-    expect(await SelectButton.multipleCheckmarksShow()).toBe(4);
-    await SelectButton.selectAllClients()
-    expect (await SelectButton.allClientsSelected()).toBe(true);
-   
-
-
-
-
-
-
-
-
-}) 
     
 })

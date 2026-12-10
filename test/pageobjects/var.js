@@ -61,21 +61,6 @@ get selectAll () {return $('//input[@aria-label="Select all rows"]/ancestor::div
 get showCheck() {return $('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
 get showChecks() {return $$('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
 get allSelected () {return $('div[role="gridcell"][aria-selected = "true"] input[aria-label="Select all rows"]');}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 export default new Var();
