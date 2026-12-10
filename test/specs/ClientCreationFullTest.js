@@ -1,48 +1,57 @@
 import { browser, expect } from '@wdio/globals'
+
 import Login from '../pageobjects/caseworklogin.js'
 import ClientWindow from '../pageobjects/clientwindow.js'
 import SortButton from '../pageobjects/sortbutton.js'
 import Var from '../pageobjects/var.js'
 import SelectButton from '../pageobjects/selecting.js'
+import ClientCreation from '../pageobjects/clientwindowcreateclient.js'
+import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
+import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
 
 describe('theCaseWork Client Management', () => {
-    beforeEach('theCaseWork Logging In, Selecting Client Page', async () => {
-       await Login.openCaseWork()
+    before('theCaseWorkLoggingIn',async ( )=>{
+    await Login.openCaseWork()
        await Login.loginBridgersUser(process.env.TEST_USERNAME, process.env.TEST_PASSWORD)
-    await expect (Var.btnLogout.waitForDisplayed({ timeout: 10000 }))
+        await expect (Var.btnLogout.toBeDisplayed({ wait: 10000 }))
+
     })
-    it('Client Creation Window Pop Up', async () => {
-        await ClientWindow.openCaseWork()
+    beforeEach('theCaseWork Logging In, Selecting Client Page', async () => {
+       await ClientWindow.openCaseWork()
+        await expect (Var.btnLogout.toBeDisplayed({ wait: 10000 }))
         await ClientWindow.clickClientPage()
         await ClientWindow.clickCreate()
-        await ClientWindow.isCreateClientEnabled()
-        await expect (Var.btnCreateClientForm.waitForDisplayed({ timeout: 5000 }))
-        await expect (Var.clientCard.waitForDisplayed({ timeout: 5000 }))
+    })
+    it('Client Creation Window Pop Up', async () => {
+        await expect (Var.btnCreateClientForm.toBeDisplayed({ wait: 5000 }))
+        await expect (Var.clientCard.toBeDisplayed({ wait: 5000 }))
         expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
         await ClientWindow.cancelClientCreation()
         expect (await Var.clientPopUp.isDisplayed()).toBe(false);
         await ClientWindow.clickCreate()
     })
     it('Client Creation Window Pop Up, Required Input Fields', async () => {
-        await ClientWindow.nameClient('')
+        await ClientWindow.nameClient(Var.blankInput)
          expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
-         await ClientWindow.nameClient('E-Test Client 6')
+         await ClientWindow.nameClient(Var.clientName)
        expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
     })
-    it('Client Creation Window Pop Up, Remaining Input Fields', async () => {
-        await ClientWindow.clientCity('Test City123')
-        expect (await ClientWindow.errorMessage()).toBe(true);
-        await ClientWindow.clientCity('Test City')
-        await ClientWindow.clientState('Test State123')
-        expect (await ClientWindow.errorMessage()).toBe(true);
-        await ClientWindow.clientState('Test State')
-        await ClientWindow.clientZip('1234$%^&')
-        expect (await ClientWindow.errorMessage()).toBe(true);
-        await ClientWindow.clientAddress('Test Address 123')
-        await ClientWindow.clientAddress2('Test Address 2 123')
-        await ClientWindow.clientZip('abc1234567')
-        await ClientWindow.clientURL('https://testclient.com')
-        expect (await ClientWindow.errorMessage()).toHaveText('');
+    it('Client Creation Window Pop Up, Create Client', async () => {
+        await ClientWindow.nameClient(Var.clientName)
+        await ClientCreation.clientCity('Test City')
+        await ClientCreation.clientState('Test State')
+        await ClientCreation.clientAddress('Test Address 123')
+        await ClientCreation.clientAddress2('Test Address 2 123')
+        await ClientCreation.clientZip('abc1234567')
+        await ClientCreation.clientURL('https://testclient.com')
+        expect (await NegativeInputs.errorMessage()).toHaveText('');
+        await ClientWindow.createClient();
+    })
+    it('Client Creation Window Pop Up, Negative Input Testing',async ()=> {
+        await NegativeInputs.clientBadCity();
+        
+
+
     })
     it('Client Creation Window Pop Up, Phone Number Input Fields', async () => {
         for (let i = 0; i < 2; i++) {

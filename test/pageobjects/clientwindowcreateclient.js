@@ -1,9 +1,14 @@
-import { $ } from '@wdio/globals'
-import Basic from './Basic.js';
-import Var from './var.js';
-import ClientWindow from './clientwindow.js';
+import { browser, expect } from '@wdio/globals'
+import Basic from './basic.js'
+import Login from '../pageobjects/caseworklogin.js'
+import ClientWindow from '../pageobjects/clientwindow.js'
+import SortButton from '../pageobjects/sortbutton.js'
+import Var from '../pageobjects/var.js'
+import SelectButton from '../pageobjects/selecting.js'
+import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
+import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
 
-class CreateClient extends Basic {
+class ClientCreation extends Basic {
  async clientCity(city) { await Var.clientCityInput.setValue(city); }
     async clientState(state) { await Var.clientStateInput.setValue(state); }
     async clientZip(zip) { await Var.clientZipInput.setValue(zip); }
@@ -18,4 +23,4 @@ async confirmClientMessage() { await  (Var.clientConfirmation.waitForDisplayed({
 
 }
 
-export default new CreateClient();
+export default new ClientCreation();

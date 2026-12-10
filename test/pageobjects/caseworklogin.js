@@ -1,6 +1,12 @@
-import { $ } from '@wdio/globals'
-import Var from './var.js';
-import Basic from './Basic.js';
+import { browser, expect } from '@wdio/globals'
+import Basic from './basic.js'
+import ClientWindow from '../pageobjects/clientwindow.js'
+import SortButton from '../pageobjects/sortbutton.js'
+import Var from '../pageobjects/var.js'
+import SelectButton from '../pageobjects/selecting.js'
+import ClientCreation from '../pageobjects/clientwindowcreateclient.js'
+import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
+import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
 
 class Login extends Basic {
    

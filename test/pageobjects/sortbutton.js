@@ -1,6 +1,13 @@
-import { $ } from '@wdio/globals'
-import Basic from './Basic.js';
-import Var from './var.js';
+import { browser, expect } from '@wdio/globals'
+import Login from '../pageobjects/caseworklogin.js'
+import Basic from './basic.js'
+import ClientWindow from '../pageobjects/clientwindow.js'
+import Var from '../pageobjects/var.js'
+import SelectButton from '../pageobjects/selecting.js'
+import ClientCreation from '../pageobjects/clientwindowcreateclient.js'
+import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
+import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
+
 class SortButton{
 async sortByNameAsc() {await Var.sortByName.click();await Var.upArrow.waitForExist(1000);}
 async sortByNameDesc() {await Var.sortByName.click();await Var.downArrow.waitForExist(1000);}
