@@ -31,7 +31,7 @@ describe('theCaseWork Client Management', () => {
         await ClientWindow.clickCreate()
     })
     it('Client Creation Window Pop Up, Required Input Fields', async () => {
-        await ClientWindow.nameClient(Var.blankInput)
+        await ClientWindow.nameClient('')
          expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
          await ClientWindow.nameClient(Var.clientName)
        expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
@@ -44,20 +44,35 @@ describe('theCaseWork Client Management', () => {
         await ClientCreation.clientAddress2('Test Address 2 123')
         await ClientCreation.clientZip('abc1234567')
         await ClientCreation.clientURL('https://testclient.com')
-        expect (await NegativeInputs.errorMessage()).toHaveText('');
+        expect (await NegativeInputs.errorMessage()).toBe(false);
         await ClientWindow.createClient();
     })
     it('Client Creation Window Pop Up, Negative Input Testing',async ()=> {
-        await NegativeInputs.clientBadCity();
+        await ClientWindow.nameClient(Var.clientName);
+        await NegativeInputs.clientBadCity('Test City 123');
+        expect (await NegativeInputs.errorMessage()).toBe(true);
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
+        await NegativeInputs.clientBadCity(Var.validInput)
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
+        await NegativeInputs.clientBadState('Test State 123');
+        expect (await NegativeInputs.errorMessage()).toBe(true);
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
+        await NegativeInputs.clientBadState(Var.validInput);
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
+        await NegativeInputs.clientBadZip('@abc123456');
+        expect (await NegativeInputs.errorMessage()).toBe(true);
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
+        await NegativeInputs.clientBadZip(Var.validInput);
+        expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
         
 
 
     })
     it('Client Creation Window Pop Up, Phone Number Input Fields', async () => {
         for (let i = 0; i < 2; i++) {
-            await ClientWindow.PhoneNumInput1('abc1234567890')
+            await ClientWindow.PhoneNumInput('abc1234567890')
             expect (await ClientWindow.errorMessage()).toBe(true);
-            await ClientWindow.PhoneNumInput1('1234567890')
+            await ClientWindow.PhoneNumInput('1234567890')
             await ClientWindow.addPhone()
             await ClientWindow.PhoneNumInput2('abc1234567890')
             expect (await ClientWindow.errorMessage()).toBe(true);
@@ -71,10 +86,10 @@ describe('theCaseWork Client Management', () => {
                 await ClientWindow.removePhone1()}
             if (1== 1) {
                await ClientWindow.clientPhoneDropdownSelect1()
-               await ClientWindow.PhoneNumInput1('abc1234567890')
+               await ClientWindow.PhoneNumInput('abc1234567890')
                await ClientWindow.clickOffInput()
                expect (await ClientWindow.errorMessage()).toBe(true);
-               await ClientWindow.PhoneNumInput1('(1)1234567890')
+               await ClientWindow.PhoneNumInput('(1)1234567890')
                await ClientWindow.addPhone()
                await ClientWindow.clientPhoneDropdownSelect2()
                await ClientWindow.PhoneNumInput2('avc1234567890')

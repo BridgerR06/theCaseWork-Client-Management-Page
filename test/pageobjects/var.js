@@ -13,7 +13,7 @@ get cancelBtn () {return $('[data-testid="party-dialog-cancel-button"]'); }
 get clientPopUp () {return $('.fui-DialogContent'); }
 get clientBackdrop () {return $('.fui-DialogSurface'); }
 clientName = "Bridger Auto Test Client"
-blankInput = ''
+validInput = 'TestP'
 
     //Login Objects
 get inputUsername () {return $('input[name="username"]');}

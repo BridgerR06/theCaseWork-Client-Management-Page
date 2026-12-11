@@ -9,19 +9,17 @@ import ClientCreation from '../pageobjects/clientwindowcreateclient.js'
 import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
 
 class NegativeInputs extends Basic {
-async clientBadCity(city= '123') { 
-     await ClientWindow.nameClient(Var.clientName)
-            await ClientCreation.clientCity(city)
-            expect(await this.errorMessage()).toBe(true)
-            expect(await ClientWindow.isCreateClientEnabled()).toBe(false)
-            await ClientCreation.clientCity(Var.blankInput)
-            expect(await this.errorMessage()).toBe(false);
-            expect(await ClientWindow.isCreateClientEnabled()).toBe(true)
- }
+async clientBadCity(city) {(await Var.clientCityInput).setValue(city)}
     async clientBadState(state) { await Var.clientStateInput.setValue(state); }
     async clientBadZip(zip) { await Var.clientZipInput.setValue(zip); }
-    async errorMessage() { return await Var.error.isDisplayed() }
-
+    async errorMessage() {
+    try {
+        await (await Var.error).waitForDisplayed({ timeout: 3000 });
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
 
 
 
