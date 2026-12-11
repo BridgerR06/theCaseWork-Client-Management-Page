@@ -23,10 +23,8 @@ get btnLogout () {return $('[data-testid="menu-logout-button"]');}
 
 //Sort Button Objects
 get clientConfirmation () {return $('.fui-ToastBody');}
-get sortByName () {return $('div[role="button"]*=Name');}
-get sortByAddress () {return $('div[role="button"]*=Address');}
-get sortByCaseCount () {return $('div[role="button"]*=Case Count');}
-get header () {return $('.fui-TableHeaderRow');}
+get headerName () {return $('//div[@role="button"][.//span[text()="Name"]]');}
+get headerCaseCount () {return $('//div[@role="button"][.//span[text()="Active Case Count"]]');}
 get upArrow () {return $('path[d*="M3.13"]');}
 get downArrow () {return $('path[d*="M16.87"]');}
 get searchBar () {return $('[data-testid="search-input"]');}
@@ -36,11 +34,8 @@ nameDsc = ['wwee','Wright LLP','TEST - Placeholder Client','Rodney','Oops All Be
 casesAsc =['Fancy Pancy Co','Grand Ole Ops','ale','123','wwee','Rodney','Event Client','bob']
 casesDsc =['MTEC 26 Fall Class','TEST - Placeholder Client','BR Project Testing','Nickelback','BR Test 2', 'Oops All Berries Captain Crunch','My neighbor Paul who I hate','Frodo Baggins','Wright LLP']
 // Selecting Objetcs
-get client1 () {return $('//span[@title="ale"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
-get client2 () {return $('//span[@title="123"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
-get client3 () {return $('//span[@title="Nickelback"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
-get client4 () {return $('//span[@title="wwee"]/ancestor::div[@role="row"]//div[@role="gridcell"][@aria-selected]')}
-get selectAll () {return $('//input[@aria-label="Select all rows"]/ancestor::div[@role="gridcell"]')}
+get clients () {return $$('//input[@type="checkbox"][@aria-label="Select case"]')}
+get selectAll () {return $('//input[@aria-label="Select all rows"]/parent::span')}
 get showCheck() {return $('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
 get showChecks() {return $$('div[role="row"][aria-selected="true"] input[aria-label="Select case"]')}
 get allSelected () {return $('div[role="gridcell"][aria-selected = "true"] input[aria-label="Select all rows"]');}

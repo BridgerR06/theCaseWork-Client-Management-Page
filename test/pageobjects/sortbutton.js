@@ -9,12 +9,10 @@ import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
 import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
 
 class SortButton{
-async sortByNameAsc() {await Var.sortByName.click();await Var.upArrow.waitForExist(1000);}
-async sortByNameDesc() {await Var.sortByName.click();await Var.downArrow.waitForExist(1000);}
-async sortByAddressAsc() {await Var.sortByAddress.click();await Var.upArrow.waitForExist(1000);}
-async sortByAddressDesc() {await Var.sortByAddress.click();await Var.downArrow.waitForExist(1000);}
-async sortByCaseCountAsc() {await Var.sortByCaseCount.click();await Var.upArrow.waitForExist(1000);}
-async sortByCaseCountDesc() {await Var.sortByCaseCount.click();await Var.downArrow.waitForExist (1000);}
+async sortByNameAsc() {await Var.headerName.click();await Var.upArrow.waitForExist(1000);}
+async sortByNameDesc() {await (await Var.headerName).doubleClick();await Var.downArrow.waitForExist(1000);}
+async sortByCaseCountAsc() {await Var.headerCaseCount.click();await Var.upArrow.waitForExist(1000);}
+async sortByCaseCountDesc() {await (await Var.headerCaseCount).doubleClick();await Var.downArrow.waitForExist (1000);}
 async getRows() {
   return browser.execute(() =>
     [...document.querySelectorAll('[role="row"]')].slice(1).map(row =>

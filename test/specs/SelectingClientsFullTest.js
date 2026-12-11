@@ -19,21 +19,22 @@ describe('theCaseWork Client Selecting', () => {
            await ClientWindow.openCaseWork()
             await expect (Var.btnLogout.toBeDisplayed({ timeout: 10000 }))
         });
-it('Cliene Management, Selecting Clients', async () => {
-
-    await SelectButton.selectClient1()
+it('Client Management, Selecting Clients', async () => {
+    await SelectButton.selectRandClient()
     await SelectButton.oneCheckmarkShows()
-    await SelectButton.selectClient2()
-    await SelectButton.selectClient3()
-    await SelectButton.selectClient4()
-    expect(await SelectButton.multipleCheckmarksShow()).toBe(4);
-    await SelectButton.selectAllClients()
-    expect (await SelectButton.allClientsSelected()).toBe(true);
+   
 }) 
+it('Client Management, Selecting Multiple Clients', async () => {
+ await SelectButton.selectRandClient()
+ await SelectButton.selectRandClient()
+ await SelectButton.selectRandClient()
+    expect(await SelectButton.multipleCheckmarksShow()).toBe(3);
 
 
 
-
-
-
+})
+it('Client Management, Selecting All Clients', async () => {
+ await SelectButton.selectAllClients()
+expect (await SelectButton.allClientsSelected()).toBe(true);
+})
 })

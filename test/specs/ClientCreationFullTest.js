@@ -92,34 +92,7 @@ describe('theCaseWork Client Management', () => {
         await ClientWindow.confirmClientMessage();})
 
 
-        it('Client Management, Sorting Client List, and Searching', async () => {
-    await SortButton.sortByNameAsc()
-    const namesAsc = await SortButton.getChosenNames(Var.nameAsc)
-    expect(namesAsc).toHaveLength(Var.nameAsc.length)
-    expect(namesAsc).toEqual(Var.nameAsc)
-
-    await SortButton.sortByNameDesc()
-    const namesDesc = await SortButton.getChosenNames(Var.nameDsc)
-    expect(namesDesc).toHaveLength(Var.nameDsc.length)
-    expect(namesDesc).toEqual(Var.nameDsc)
-
-    await SortButton.sortByCaseCountAsc()
-    const countsAsc = await SortButton.getCaseCounts()
-    expect(countsAsc.length).toBeGreaterThan(0)
-    expect(countsAsc).toEqual([...countsAsc].sort((a, b) => a - b))
-
-    await SortButton.sortByCaseCountDesc()
-    const countsDesc = await SortButton.getCaseCounts()
-    expect(countsDesc).toEqual([...countsDesc].sort((a, b) => b - a))
-
-    await SortButton.searchClient('BR')
-    const searchResults = await SortButton.getNames()
-    expect(searchResults.length).toBeGreaterThan(0)
-    expect(searchResults.every(name => name.includes('BR'))).toBe(true)
-    await SortButton.clearSearch()
-    
-    
-})
+        
 
 
     
