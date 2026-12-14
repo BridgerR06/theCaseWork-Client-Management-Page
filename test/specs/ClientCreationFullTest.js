@@ -8,6 +8,7 @@ import SelectButton from '../pageobjects/selecting.js'
 import ClientCreation from '../pageobjects/clientwindowcreateclient.js'
 import NegativeInputs from '../pageobjects/clientpopupnegativeinputs.js'
 import PhoneNumber from '../pageobjects/clientpopupphonenumbers.js'
+import clientwindow from '../pageobjects/clientwindow.js'
 
 describe('theCaseWork Client Management', () => {
     before('theCaseWorkLoggingIn',async ( )=>{
@@ -44,71 +45,79 @@ describe('theCaseWork Client Management', () => {
         await ClientCreation.clientAddress2('Test Address 2 123')
         await ClientCreation.clientZip('abc1234567')
         await ClientCreation.clientURL('https://testclient.com')
-        expect (await NegativeInputs.errorMessage()).toBe(false);
+        await NegativeInputs.errorMessageFalse()
         await ClientWindow.createClient();
+        await ClientCreation.confirmClientMessage()
     })
     it('Client Creation Window Pop Up, Negative Input Testing',async ()=> {
         await ClientWindow.nameClient(Var.clientName);
         await NegativeInputs.clientBadCity('Test City 123');
-        expect (await NegativeInputs.errorMessage()).toBe(true);
+        await NegativeInputs.errorMessageTrue()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
         await NegativeInputs.clientBadCity(Var.validInput)
+        await NegativeInputs.errorMessageFalse()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
-        await NegativeInputs.clientBadState('Test State 123');
-        expect (await NegativeInputs.errorMessage()).toBe(true);
+        await NegativeInputs.clientBadState('Test1');
+        await NegativeInputs.errorMessageTrue()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
         await NegativeInputs.clientBadState(Var.validInput);
+        await NegativeInputs.errorMessageFalse()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
         await NegativeInputs.clientBadZip('@abc123456');
-        expect (await NegativeInputs.errorMessage()).toBe(true);
+        await NegativeInputs.errorMessageTrue()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(false);
         await NegativeInputs.clientBadZip(Var.validInput);
+        await NegativeInputs.errorMessageFalse()
         expect (await ClientWindow.isCreateClientEnabled()).toBe(true);
         
 
 
     })
-    it('Client Creation Window Pop Up, Phone Number Input Fields', async () => {
-        for (let i = 0; i < 2; i++) {
-            await ClientWindow.PhoneNumInput('abc1234567890')
-            expect (await ClientWindow.errorMessage()).toBe(true);
-            await ClientWindow.PhoneNumInput('1234567890')
-            await ClientWindow.addPhone()
-            await ClientWindow.PhoneNumInput2('abc1234567890')
-            expect (await ClientWindow.errorMessage()).toBe(true);
-            await ClientWindow.PhoneNumInput2('1234567890')
-            await ClientWindow.addPhone()
-            await ClientWindow.PhoneNumInput3('abc1234567890')
-            expect (await ClientWindow.errorMessage()).toBe(true);
-            await ClientWindow.PhoneNumInput3('1234567890')
-            if (i == 0) {
-                await ClientWindow.removePhone2()
-                await ClientWindow.removePhone1()}
-            if (1== 1) {
-               await ClientWindow.clientPhoneDropdownSelect1()
-               await ClientWindow.PhoneNumInput('abc1234567890')
-               await ClientWindow.clickOffInput()
-               expect (await ClientWindow.errorMessage()).toBe(true);
-               await ClientWindow.PhoneNumInput('(1)1234567890')
-               await ClientWindow.addPhone()
-               await ClientWindow.clientPhoneDropdownSelect2()
-               await ClientWindow.PhoneNumInput2('avc1234567890')
-               await ClientWindow.clickOffInput()
-               expect (await ClientWindow.errorMessage()).toBe(true);
-               await ClientWindow.PhoneNumInput2('123-456-7890')
-               await ClientWindow.addPhone()
-               await ClientWindow.clientPhoneDropdownSelect3()
-                await ClientWindow.PhoneNumInput3('abc1234567890')
-                await ClientWindow.clickOffInput()
-               expect (await ClientWindow.errorMessage()).toBe(true);
-                await ClientWindow.PhoneNumInput3('(1)123-456-7890')
-                break;}}
-        await ClientWindow.createClient()
-        await ClientWindow.confirmClientMessage();})
-
-
-        
-
-
+    it('Client Creation Window Pop Up, Phone Number Input Fields, Positive', async () => {
+            await ClientWindow.nameClient(Var.clientName)
+            await PhoneNumber.PhoneNumInput1(Var.validPhone)
+            await NegativeInputs.errorMessageFalse()
+            await PhoneNumber.addPhone()
+            await PhoneNumber.PhoneNumInput2(Var.validPhone)
+            await NegativeInputs.errorMessageFalse()
+            await PhoneNumber.addPhone()
+            await PhoneNumber.PhoneNumInput3(Var.validPhone)
+            await NegativeInputs.errorMessageFalse()
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(true)
+        })
+        it('Client-Creation Pop Up, Phone Numbers, Negative Input and Drop Down 1', async () => { 
+            await ClientWindow.nameClient(Var.clientName)
+            await PhoneNumber.clientPhoneDropdownSelect1()
+            await PhoneNumber.PhoneNumInput1(Var.invalidPhone)
+            await ClientWindow.clickOffInput()
+            await NegativeInputs.errorMessageTrue()
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(false)
+            await PhoneNumber.PhoneNumInput1(Var.validPhone)
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(true)
+            })
+             it('Client-Creation Pop Up, Phone Numbers, Negative Input and Drop Down 2', async () => { 
+            await PhoneNumber.addPhone()
+            await ClientWindow.nameClient(Var.clientName)
+            await PhoneNumber.clientPhoneDropdownSelect2()
+            await PhoneNumber.PhoneNumInput2(Var.invalidPhone)
+            await ClientWindow.clickOffInput()
+            await NegativeInputs.errorMessageTrue()
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(false)
+            await PhoneNumber.PhoneNumInput2(Var.validPhone)
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(true)
+            })
+             it('Client-Creation Pop Up, Phone Numbers, Negative Input and Drop Down 3', async () => { 
+            
+            await PhoneNumber.addPhone()
+            await PhoneNumber.addPhone()
+            await ClientWindow.nameClient(Var.clientName)
+            await PhoneNumber.clientPhoneDropdownSelect3()
+            await PhoneNumber.PhoneNumInput3(Var.invalidPhone)
+            await ClientWindow.clickOffInput()
+            await NegativeInputs.errorMessageTrue()
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(false)
+            await PhoneNumber.PhoneNumInput3(Var.validPhone)
+            expect (await ClientWindow.isCreateClientEnabled()).toBe(true)
+            })
     
 })

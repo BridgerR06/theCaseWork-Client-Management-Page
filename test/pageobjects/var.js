@@ -66,6 +66,9 @@ get clientPhoneDropdownOption3 () {return $('=Other'); }
 get addPhoneBtn () {return $('[data-testid="link-button-Add Phone"]');}
 get removePhoneBtn1 () {return $('[data-testid="phone-panel-remove-button-1"]');}
 get removePhoneBtn2 () {return $('[data-testid="phone-panel-remove-button-2"]');}
+validPhone = "123456789"
+invalidPhone = "abc123456"
+
 }
 
 export default new Var();
